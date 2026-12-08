@@ -420,7 +420,7 @@ async function applyTicketUpdate(client, user, ticketId, changes) {
     const to = requireEnum(changes, 'status', STATUSES);
     if (to !== ticket.status) {
       if (to === 'closed' && user.role !== 'supervisor') {
-        throw forbidden('Only supervisors can close tickets; mark it resolved and a supervisor will close it');
+        throw forbidden('Only supervisors can close tickets. Agents can resolve a ticket; a supervisor then closes it.');
       }
       assertTransition(ticket, to);
       set('status', to);
